@@ -1,108 +1,71 @@
 #include <stdio.h>
 
-// Variáveis globais
-char tabuleiro[3][3];
-char jogadorAtual = 'X';
+char tab[3][3];
+char jogador = 'X';
 
-// Função para inicializar o tabuleiro
-void inicializarTabuleiro() {
-    for(int i = 0; i < 3; i++) {
-        for(int j = 0; j < 3; j++) {
-            tabuleiro[i][j] = ' ';
-        }
-    }
-}
-
-// Função para mostrar o tabuleiro
-void mostrarTabuleiro() {
-    printf("\n     1   2   3\n");
-    printf("   +---+---+---+\n");
-    for(int i = 0; i < 3; i++) {
-        printf(" %d | %c | %c | %c |\n", i + 1, tabuleiro[i][0], tabuleiro[i][1], tabuleiro[i][2]);
-        printf("   +---+---+---+\n");
-    }
+void mostrar() {
+    printf("\n     1   2   3\n   +---+---+---+\n");
+    for(int i = 0; i < 3; i++)
+        printf(" %d | %c | %c | %c |\n   +---+---+---+\n", i+1, tab[i][0], tab[i][1], tab[i][2]);
     printf("\n");
 }
 
-// Função para verificar se alguém ganhou
-char verificarVencedor() {
-    // Verifica linhas e colunas
+char ganhou() {
     for(int i = 0; i < 3; i++) {
-        if(tabuleiro[i][0] == tabuleiro[i][1] && tabuleiro[i][1] == tabuleiro[i][2] && tabuleiro[i][0] != ' ')
-            return tabuleiro[i][0];
-        if(tabuleiro[0][i] == tabuleiro[1][i] && tabuleiro[1][i] == tabuleiro[2][i] && tabuleiro[0][i] != ' ')
-            return tabuleiro[0][i];
+        if(tab[i][0] == tab[i][1] && tab[i][1] == tab[i][2] && tab[i][0] != ' ') return tab[i][0];
+        if(tab[0][i] == tab[1][i] && tab[1][i] == tab[2][i] && tab[0][i] != ' ') return tab[0][i];
     }
-    
-    // Verifica diagonais
-    if(tabuleiro[0][0] == tabuleiro[1][1] && tabuleiro[1][1] == tabuleiro[2][2] && tabuleiro[0][0] != ' ')
-        return tabuleiro[0][0];
-    if(tabuleiro[0][2] == tabuleiro[1][1] && tabuleiro[1][1] == tabuleiro[2][0] && tabuleiro[0][2] != ' ')
-        return tabuleiro[0][2];
-    
+    if(tab[0][0] == tab[1][1] && tab[1][1] == tab[2][2] && tab[0][0] != ' ') return tab[0][0];
+    if(tab[0][2] == tab[1][1] && tab[1][1] == tab[2][0] && tab[0][2] != ' ') return tab[0][2];
     return ' ';
 }
 
-// Função para verificar empate
-int verificarEmpate() {
-    for(int i = 0; i < 3; i++) {
-        for(int j = 0; j < 3; j++) {
-            if(tabuleiro[i][j] == ' ') return 0;
-        }
-    }
-    return 1;
-}
-
 int main() {
-    int linha, coluna;
+    int l, c, jogadas = 0;
+    
+    for(int i = 0; i < 3; i++)
+        for(int j = 0; j < 3; j++)
+            tab[i][j] = ' ';
     
     printf("\n================================\n");
     printf("      JOGO DA VELHA\n");
     printf("================================\n");
-    printf("  Jogador 1: X\n");
-    printf("  Jogador 2: O\n");
+    printf("  Jogador 1: X\n  Jogador 2: O\n");
     printf("================================\n");
     
-    inicializarTabuleiro();
-    
     while(1) {
-        mostrarTabuleiro();
-        printf(">> Vez do jogador %c <<\n", jogadorAtual);
+        mostrar();
+        printf(">> Vez do jogador %c <<\n", jogador);
         printf("Digite linha e coluna (1-3): ");
-        scanf("%d %d", &linha, &coluna);
+        scanf("%d %d", &l, &c);
+        l--; c--;
         
-        linha--;
-        coluna--;
-        
-        // Valida jogada
-        if(linha < 0 || linha > 2 || coluna < 0 || coluna > 2 || tabuleiro[linha][coluna] != ' ') {
+        if(l < 0 || l > 2 || c < 0 || c > 2 || tab[l][c] != ' ') {
             printf("\n[ERRO] Jogada invalida! Tente novamente.\n");
             continue;
         }
         
-        tabuleiro[linha][coluna] = jogadorAtual;
+        tab[l][c] = jogador;
+        jogadas++;
         
-        // Verifica vencedor
-        char vencedor = verificarVencedor();
-        if(vencedor != ' ') {
-            mostrarTabuleiro();
+        char v = ganhou();
+        if(v != ' ') {
+            mostrar();
             printf("================================\n");
-            printf("  PARABENS! JOGADOR %c VENCEU!\n", vencedor);
+            printf("  PARABENS! JOGADOR %c VENCEU!\n", v);
             printf("================================\n");
             break;
         }
         
-        // Verifica empate
-        if(verificarEmpate()) {
-            mostrarTabuleiro();
+        if(jogadas == 9) {
+            mostrar();
             printf("================================\n");
             printf("      DEU VELHA! EMPATE!\n");
             printf("================================\n");
             break;
         }
         
-        // Troca jogador
-        jogadorAtual = (jogadorAtual == 'X') ? 'O' : 'X';
+        jogador = (jogador == 'X') ? 'O' : 'X';
     }
     
     return 0;
