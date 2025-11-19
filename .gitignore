@@ -1,0 +1,12 @@
+# Configurações do VS Code (específicas da máquina)
+.vscode/
+
+# Arquivos compilados
+*.exe
+*.out
+*.o
+*.obj
+
+# Pasta de build
+build/
+Jogodavelha/build/
