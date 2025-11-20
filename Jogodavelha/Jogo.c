@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+// Tabuleiro e jogador atual
 char tab[3][3];
 char jogador = 'X';
 
@@ -10,6 +11,7 @@ void mostrar() {
     printf("\n");
 }
 
+// Retorna 'X', 'O' ou ' ' (ninguem ganhou)
 char ganhou() {
     for(int i = 0; i < 3; i++) {
         if(tab[i][0] == tab[i][1] && tab[i][1] == tab[i][2] && tab[i][0] != ' ') return tab[i][0];
@@ -23,6 +25,7 @@ char ganhou() {
 int main() {
     int l, c, jogadas = 0;
     
+    // Inicia tabuleiro vazio
     for(int i = 0; i < 3; i++)
         for(int j = 0; j < 3; j++)
             tab[i][j] = ' ';
@@ -38,8 +41,9 @@ int main() {
         printf(">> Vez do jogador %c <<\n", jogador);
         printf("Digite linha e coluna (1-3): ");
         scanf("%d %d", &l, &c);
-        l--; c--;
+        l--; c--;  // Converte pra indice 0-2
         
+        // Valida jogada
         if(l < 0 || l > 2 || c < 0 || c > 2 || tab[l][c] != ' ') {
             printf("\n[ERRO] Jogada invalida! Tente novamente.\n");
             continue;
@@ -57,6 +61,7 @@ int main() {
             break;
         }
         
+        // 9 jogadas = empate
         if(jogadas == 9) {
             mostrar();
             printf("================================\n");
@@ -65,6 +70,7 @@ int main() {
             break;
         }
         
+        // Alterna jogador
         jogador = (jogador == 'X') ? 'O' : 'X';
     }
     
